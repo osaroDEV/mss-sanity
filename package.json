@@ -23,6 +23,7 @@
     "sanity": "^3.97.0",
     "sanity-plugin-hotspot-array": "^2.2.0",
     "sanity-plugin-media": "^3.0.3",
+    "sanity-plugin-vercel-deploy": "^3.3.4",
     "styled-components": "^6.1.18"
   },
   "devDependencies": {

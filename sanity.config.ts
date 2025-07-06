@@ -3,6 +3,7 @@ import {structureTool} from 'sanity/structure'
 import {colorInput} from '@sanity/color-input'
 import {imageHotspotArrayPlugin} from 'sanity-plugin-hotspot-array'
 import {media} from 'sanity-plugin-media'
+import { vercelDeployTool } from 'sanity-plugin-vercel-deploy'
 
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
@@ -24,6 +25,7 @@ export default defineConfig({
     imageHotspotArrayPlugin(),
     media(),
     visionTool(),
+    vercelDeployTool()
   ],
 
   schema: {
