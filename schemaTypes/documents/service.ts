@@ -12,6 +12,7 @@ export const service = defineType({
       title: 'Service Title',
       type: 'string',
       validation: (Rule) => Rule.required(),
+      description: 'The main title of the service (e.g., "Corporate Law")',
     }),
     defineField({
       name: 'slug',
@@ -22,84 +23,36 @@ export const service = defineType({
         maxLength: 96,
       },
       validation: (Rule) => Rule.required(),
+      description: 'URL-friendly version of the title (auto-generated)',
     }),
     defineField({
       name: 'shortDescription',
       title: 'Short Description',
       type: 'text',
-      description: 'Brief description for cards and previews',
-      validation: (Rule) => Rule.required().max(200),
-    }),
-    defineField({
-      name: 'longDescription',
-      title: 'Detailed Description',
-      type: 'blockContent',
-      validation: (Rule) => Rule.required(),
+      description: 'Brief description for cards and previews (max 500 characters)',
+      validation: (Rule) => Rule.required().max(500),
     }),
     defineField({
       name: 'icon',
       title: 'Icon Name',
       type: 'string',
-      description: 'Lucide icon name (e.g., "building-2", "users", "home")',
-    }),
-    defineField({
-      name: 'image',
-      title: 'Service Image',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          title: 'Alt Text',
-          type: 'string',
-          validation: (Rule) => Rule.required(),
-        },
-      ],
+      description: 'Enter any Lucide React icon name (e.g., "Building2", "Users", "Heart", "Scale", "Shield")',
+      validation: (Rule) => Rule.required(),
+      placeholder: 'Building2',
     }),
     defineField({
       name: 'features',
       title: 'Key Features',
       type: 'array',
       of: [{type: 'string'}],
-      description: 'List of key features or services included',
-    }),
-    defineField({
-      name: 'practiceAreas',
-      title: 'Practice Areas',
-      type: 'array',
-      of: [{type: 'practiceArea'}],
-    }),
-    defineField({
-      name: 'teamMembers',
-      title: 'Team Members',
-      type: 'array',
-      of: [
-        {
-          type: 'reference',
-          to: [{type: 'teamMember'}],
-        },
-      ],
-      description: 'Team members specializing in this service',
-    }),
-    defineField({
-      name: 'relatedServices',
-      title: 'Related Services',
-      type: 'array',
-      of: [
-        {
-          type: 'reference',
-          to: [{type: 'service'}],
-        },
-      ],
-      validation: (Rule) => Rule.max(3),
+      description: 'List of key features or services included (e.g., "Company Formation", "M&A Advisory")',
+      validation: (Rule) => Rule.required().min(3).max(6),
     }),
     defineField({
       name: 'featured',
       title: 'Featured Service',
       type: 'boolean',
-      description: 'Show this service prominently on the homepage',
+      description: 'Show this service prominently with a badge',
       initialValue: false,
     }),
     defineField({
@@ -107,11 +60,8 @@ export const service = defineType({
       title: 'Display Order',
       type: 'number',
       description: 'Order in which this service appears (lower numbers first)',
-    }),
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
+      validation: (Rule) => Rule.min(0),
+      initialValue: 0,
     }),
   ],
   orderings: [
@@ -125,12 +75,28 @@ export const service = defineType({
       name: 'titleAsc',
       by: [{field: 'title', direction: 'asc'}],
     },
+    {
+      title: 'Featured First',
+      name: 'featuredFirst',
+      by: [
+        {field: 'featured', direction: 'desc'},
+        {field: 'order', direction: 'asc'},
+      ],
+    },
   ],
   preview: {
     select: {
       title: 'title',
       subtitle: 'shortDescription',
-      media: 'image',
+      order: 'order',
+      featured: 'featured',
+      icon: 'icon',
+    },
+    prepare({title, subtitle, order, featured, icon}) {
+      return {
+        title: `${featured ? '⭐ ' : ''}${title}`,
+        subtitle: `Order: ${order || 0} • Icon: ${icon} • ${subtitle?.slice(0, 40)}...`,
+      }
     },
   },
 })
