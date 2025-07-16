@@ -1,15 +1,15 @@
 import type {StructureResolver} from 'sanity/structure'
 import {
-  CogIcon,
-  DocumentTextIcon,
-  UsersIcon,
-  BriefcaseIcon,
-  NewspaperIcon,
-  ChatBubbleLeftRightIcon,
-  HomeIcon,
-  InformationCircleIcon,
-  PhoneIcon,
-} from '@heroicons/react/24/outline'
+  Cog,
+  FileText,
+  Users,
+  Briefcase,
+  MessageSquare,
+  Home,
+  Info,
+  Phone,
+} from 'lucide-react'
+
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -18,14 +18,14 @@ export const structure: StructureResolver = (S) =>
       // Pages
       S.listItem()
         .title('Pages')
-        .icon(DocumentTextIcon)
+        .icon(FileText)
         .child(
           S.list()
             .title('Pages')
             .items([
               S.listItem()
                 .title('Homepage')
-                .icon(HomeIcon)
+                .icon(Home)
                 .child(
                   S.document()
                     .schemaType('homepage')
@@ -33,7 +33,7 @@ export const structure: StructureResolver = (S) =>
                 ),
               S.listItem()
                 .title('About Page')
-                .icon(InformationCircleIcon)
+                .icon(Info)
                 .child(
                   S.document()
                     .schemaType('aboutPage')
@@ -41,7 +41,7 @@ export const structure: StructureResolver = (S) =>
                 ),
               S.listItem()
                 .title('Contact Page')
-                .icon(PhoneIcon)
+                .icon(Phone)
                 .child(
                   S.document()
                     .schemaType('contactPage')
@@ -53,7 +53,7 @@ export const structure: StructureResolver = (S) =>
       // Services
       S.listItem()
         .title('Services')
-        .icon(BriefcaseIcon)
+        .icon(Briefcase)
         .child(
           S.documentTypeList('service')
             .title('Legal Services')
@@ -62,25 +62,16 @@ export const structure: StructureResolver = (S) =>
       // Team Members
       S.listItem()
         .title('Team Members')
-        .icon(UsersIcon)
+        .icon(Users)
         .child(
           S.documentTypeList('teamMember')
             .title('Team Members')
         ),
 
-      // Blog Posts
-      S.listItem()
-        .title('News & Articles')
-        .icon(NewspaperIcon)
-        .child(
-          S.documentTypeList('blogPost')
-            .title('News & Articles')
-        ),
-
       // Testimonials
       S.listItem()
         .title('Testimonials')
-        .icon(ChatBubbleLeftRightIcon)
+        .icon(MessageSquare)
         .child(
           S.documentTypeList('testimonial')
             .title('Client Testimonials')
@@ -89,7 +80,7 @@ export const structure: StructureResolver = (S) =>
       // Site Settings
       S.listItem()
         .title('Site Settings')
-        .icon(CogIcon)
+        .icon(Cog)
         .child(
           S.document()
             .schemaType('siteSettings')
@@ -108,7 +99,6 @@ export const structure: StructureResolver = (S) =>
             'contactPage',
             'service',
             'teamMember',
-            'blogPost',
             'testimonial',
             'siteSettings',
           ].includes(listItem.getId()!)

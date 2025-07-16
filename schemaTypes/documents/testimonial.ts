@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {ChatBubbleLeftRightIcon} from '@heroicons/react/24/outline'
+import {MessageSquare} from 'lucide-react'
 
 export const testimonial = defineType({
   name: 'testimonial',
   title: 'Testimonial',
   type: 'document',
-  icon: ChatBubbleLeftRightIcon,
+  icon: MessageSquare,
   fields: [
     defineField({
       name: 'content',

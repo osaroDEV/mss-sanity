@@ -15,12 +15,12 @@
     "sanity"
   ],
   "dependencies": {
-    "@heroicons/react": "^2.2.0",
+    "lucide-react": "^0.300.0",
     "@sanity/color-input": "^4.0.3",
-    "@sanity/vision": "^3.97.0",
+    "@sanity/vision": "^3.97.1",
     "react": "^19.1",
     "react-dom": "^19.1",
-    "sanity": "^3.97.0",
+    "sanity": "^3.97.1",
     "sanity-plugin-hotspot-array": "^2.2.0",
     "sanity-plugin-media": "^3.0.3",
     "sanity-plugin-vercel-deploy": "^3.3.4",

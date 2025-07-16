@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {HomeIcon} from '@heroicons/react/24/outline'
+import {Home} from 'lucide-react'
 
 export const homepage = defineType({
   name: 'homepage',
   title: 'Homepage',
   type: 'document',
-  icon: HomeIcon,
+  icon: Home,
   fields: [
     defineField({
       name: 'title',

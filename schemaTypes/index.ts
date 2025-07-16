@@ -4,7 +4,6 @@ import {aboutPage} from './documents/aboutPage'
 import {contactPage} from './documents/contactPage'
 import {service} from './documents/service'
 import {teamMember} from './documents/teamMember'
-import {blogPost} from './documents/blogPost'
 import {testimonial} from './documents/testimonial'
 import {siteSettings} from './documents/siteSettings'
 
@@ -26,7 +25,6 @@ export const schemaTypes = [
   contactPage,
   service,
   teamMember,
-  blogPost,
   testimonial,
   siteSettings,
 

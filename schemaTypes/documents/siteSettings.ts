@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {CogIcon} from '@heroicons/react/24/outline'
+import {Cog} from 'lucide-react'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
   title: 'Site Settings',
   type: 'document',
-  icon: CogIcon,
+  icon: Cog,
   fields: [
     defineField({
       name: 'title',

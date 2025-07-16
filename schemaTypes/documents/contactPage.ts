@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {PhoneIcon} from '@heroicons/react/24/outline'
+import {Phone} from 'lucide-react'
 
 export const contactPage = defineType({
   name: 'contactPage',
   title: 'Contact Page',
   type: 'document',
-  icon: PhoneIcon,
+  icon: Phone,
   fields: [
     defineField({
       name: 'title',

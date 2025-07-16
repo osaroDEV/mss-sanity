@@ -56,14 +56,6 @@ Each team member includes:
 - Contact information
 - Related services
 
-### Blog Posts
-Each blog post includes:
-- Title, content, and featured image
-- Author and publication date
-- Categories and tags
-- Related services
-- SEO optimization
-
 ### Testimonials
 Each testimonial includes:
 - Client feedback and rating

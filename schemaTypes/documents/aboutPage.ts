@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {InformationCircleIcon} from '@heroicons/react/24/outline'
+import {Info} from 'lucide-react'
 
 export const aboutPage = defineType({
   name: 'aboutPage',
   title: 'About Page',
   type: 'document',
-  icon: InformationCircleIcon,
+  icon: Info,
   fields: [
     defineField({
       name: 'title',

@@ -1,11 +1,11 @@
 import {defineField, defineType} from 'sanity'
-import {UsersIcon} from '@heroicons/react/24/outline'
+import {Users} from 'lucide-react'
 
 export const teamMember = defineType({
   name: 'teamMember',
   title: 'Team Member',
   type: 'document',
-  icon: UsersIcon,
+  icon: Users,
   fields: [
     defineField({
       name: 'name',
