@@ -11,13 +11,11 @@ export const siteSettings = defineType({
       name: 'title',
       title: 'Site Title',
       type: 'string',
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'description',
       title: 'Site Description',
       type: 'text',
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'logo',
@@ -31,7 +29,6 @@ export const siteSettings = defineType({
           name: 'alt',
           title: 'Alt Text',
           type: 'string',
-          validation: (Rule) => Rule.required(),
         },
       ],
     }),
@@ -45,7 +42,6 @@ export const siteSettings = defineType({
       name: 'contactInfo',
       title: 'Contact Information',
       type: 'contactInfo',
-      validation: (Rule) => Rule.required(),
     }),
     defineField({
       name: 'socialMedia',
@@ -64,13 +60,11 @@ export const siteSettings = defineType({
               name: 'title',
               title: 'Menu Title',
               type: 'string',
-              validation: (Rule) => Rule.required(),
             },
             {
               name: 'url',
               title: 'URL',
               type: 'string',
-              validation: (Rule) => Rule.required(),
             },
             {
               name: 'external',
