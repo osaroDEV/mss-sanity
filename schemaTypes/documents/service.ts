@@ -10,7 +10,7 @@ export const service = defineType({
       title: "Service Title",
       type: "string",
       validation: (Rule) => Rule.required(),
-      description: 'The main title of the service (e.g., "Corporate Law")',
+      description: 'The main title of the service (e.g., "Banking & Finance")',
     }),
     defineField({
       name: "slug",
@@ -24,10 +24,44 @@ export const service = defineType({
       description: "URL-friendly version of the title (auto-generated)",
     }),
     defineField({
+      name: "heroImage",
+      title: "Hero Background Image",
+      type: "image",
+      options: {
+        hotspot: true,
+      },
+      fields: [
+        {
+          name: "alt",
+          type: "string",
+          title: "Alternative Text",
+          description: "Important for SEO and accessibility.",
+        },
+      ],
+      description: "Background image for the hero section (recommended: 1920x1080px or larger)",
+      validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: "category",
+      title: "Service Category",
+      type: "string",
+      options: {
+        list: [
+          { title: "Business", value: "business" },
+          { title: "Corporate", value: "corporate" },
+          { title: "Finance", value: "finance" },
+          { title: "Legal", value: "legal" },
+          { title: "Consulting", value: "consulting" },
+        ],
+      },
+      description: "Category for breadcrumb navigation",
+      initialValue: "business",
+    }),
+    defineField({
       name: "shortDescription",
       title: "Short Description",
       type: "text",
-      description: "Brief description for cards and previews (max 500 characters)",
+      description: "Brief description for cards and hero section (max 500 characters)",
       validation: (Rule) => Rule.required().max(500),
     }),
     defineField({
@@ -78,16 +112,16 @@ export const service = defineType({
       name: "icon",
       title: "Icon Name",
       type: "string",
-      description: 'Enter any Lucide React icon name (e.g., "Building2", "Users", "Plane", "Scale", "Shield")',
+      description: 'Enter any Lucide React icon name (e.g., "Building2", "Users", "Banknote", "TrendingUp")',
       validation: (Rule) => Rule.required(),
-      placeholder: "Plane",
+      placeholder: "Banknote",
     }),
     defineField({
       name: "features",
       title: "Key Features",
       type: "array",
       of: [{ type: "string" }],
-      description: 'List of key features or services included (e.g., "Company Formation", "M&A Advisory")',
+      description: 'List of key features or services included (e.g., "Regulatory Compliance", "M&A Advisory")',
       validation: (Rule) => Rule.required().min(3).max(10),
     }),
     defineField({
@@ -185,11 +219,14 @@ export const service = defineType({
       order: "order",
       featured: "featured",
       icon: "icon",
+      category: "category",
+      media: "heroImage",
     },
-    prepare({ title, subtitle, order, featured, icon }) {
+    prepare({ title, subtitle, order, featured, icon, category, media }) {
       return {
         title: `${featured ? "⭐ " : ""}${title}`,
-        subtitle: `Order: ${order || 0} • Icon: ${icon} • ${subtitle?.slice(0, 40)}...`,
+        subtitle: `${category?.toUpperCase()} • Order: ${order || 0} • Icon: ${icon} • ${subtitle?.slice(0, 30)}...`,
+        media,
       }
     },
   },
