@@ -1,156 +1,69 @@
-import {defineField, defineType} from 'sanity'
-import {Info} from 'lucide-react'
+// sanity/schemas/aboutPage.ts
+import { defineField, defineType } from "sanity"
 
 export const aboutPage = defineType({
-  name: 'aboutPage',
-  title: 'About Page',
-  type: 'document',
-  icon: Info,
+  name: "aboutPage",
+  title: "About Page",
+  type: "document",
   fields: [
     defineField({
-      name: 'title',
-      title: 'Page Title',
-      type: 'string',
-      validation: (Rule) => Rule.required(),
+      name: "heroTitle",
+      title: "Hero Title",
+      type: "string",
+      description: 'The main title for the hero section (e.g., "About Us")',
     }),
     defineField({
-      name: 'successRate',
-      title: 'Success Rate',
-      type: 'object',
-      fields: [
-        {
-          name: 'percentage',
-          title: 'Success Rate Percentage',
-          type: 'number',
-          validation: (Rule) => Rule.required().min(0).max(100),
-        },
-        {
-          name: 'label',
-          title: 'Label',
-          type: 'string',
-          validation: (Rule) => Rule.required(),
-        },
-      ],
-    }),
-    defineField({
-      name: 'teamImage',
-      title: 'Team Image',
-      type: 'image',
+      name: "heroImage",
+      title: "Hero Image",
+      type: "image",
       options: {
-        hotspot: true,
+        hotspot: true, // Enables image cropping and hotspot selection
       },
-      fields: [
-        {
-          name: 'alt',
-          title: 'Alt Text',
-          type: 'string',
-          validation: (Rule) => Rule.required(),
-        },
-      ],
+      description: "The background image for the hero section.",
     }),
     defineField({
-      name: 'introduction',
-      title: 'Introduction',
-      type: 'blockContent',
-      validation: (Rule) => Rule.required(),
+      name: "whoWeAreTitle",
+      title: "Who We Are Title",
+      type: "string",
     }),
     defineField({
-      name: 'history',
-      title: 'Our History',
-      type: 'object',
-      fields: [
-        {
-          name: 'title',
-          title: 'Section Title',
-          type: 'string',
-        },
-        {
-          name: 'content',
-          title: 'Content',
-          type: 'blockContent',
-        },
-        {
-          name: 'image',
-          title: 'Section Image',
-          type: 'image',
-          options: {
-            hotspot: true,
-          },
-          fields: [
-            {
-              name: 'alt',
-              title: 'Alt Text',
-              type: 'string',
-              validation: (Rule) => Rule.required(),
-            },
-          ],
-        },
-      ],
+      name: "whoWeAreContent",
+      title: "Who We Are Content",
+      type: "array",
+      of: [{ type: "block" }], // Portable Text for rich content
     }),
     defineField({
-      name: 'values',
-      title: 'Our Values',
-      type: 'object',
-      fields: [
-        {
-          name: 'title',
-          title: 'Section Title',
-          type: 'string',
-          validation: (Rule) => Rule.required(),
-        },
-        {
-          name: 'values',
-          title: 'Values',
-          type: 'array',
-          of: [
-            {
-              type: 'object',
-              fields: [
-                {
-                  name: 'title',
-                  title: 'Value Title',
-                  type: 'string',
-                  validation: (Rule) => Rule.required(),
-                },
-                {
-                  name: 'description',
-                  title: 'Description',
-                  type: 'text',
-                  validation: (Rule) => Rule.required(),
-                },
-                {
-                  name: 'icon',
-                  title: 'Icon Name',
-                  type: 'string',
-                  description: 'Lucide icon name (e.g., "scale", "shield", "users")',
-                },
-              ],
-            },
-          ],
-          validation: (Rule) => Rule.max(6),
-        },
-      ],
+      name: "whatWeDoTitle",
+      title: "What We Do Title",
+      type: "string",
     }),
     defineField({
-      name: 'achievements',
-      title: 'Achievements & Awards',
-      type: 'array',
-      of: [{type: 'achievement'}],
+      name: "whatWeDoContent",
+      title: "What We Do Content",
+      type: "array",
+      of: [{ type: "block" }],
     }),
     defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'seo',
+      name: "ourLocationTitle",
+      title: "Our Location Title",
+      type: "string",
+    }),
+    defineField({
+      name: "ourLocationContent",
+      title: "Our Location Content",
+      type: "array",
+      of: [{ type: "block" }],
+    }),
+    defineField({
+      name: "contactUsTitle",
+      title: "Contact Us Title",
+      type: "string",
+    }),
+    defineField({
+      name: "contactUsContent",
+      title: "Contact Us Content",
+      type: "array",
+      of: [{ type: "block" }],
     }),
   ],
-  preview: {
-    select: {
-      title: 'title',
-    },
-    prepare({title}) {
-      return {
-        title: title || 'About Page',
-      }
-    },
-  },
 })
