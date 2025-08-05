@@ -2,7 +2,7 @@
 import {homepage} from './documents/homepage'
 import {aboutPage} from './documents/aboutPage'
 import {contactPage} from './documents/contactPage'
-import {header} from './documents/header'
+import {headerSettings} from './documents/headerSettings'
 import {heroComponent} from './documents/heroComponent'
 import {service} from './documents/service'
 import {teamMember} from './documents/teamMember'
@@ -26,7 +26,7 @@ export const schemaTypes = [
   aboutPage,
   contactPage,
   heroComponent,
-  header,
+  headerSettings,
   service,
   teamMember,
   testimonial,
