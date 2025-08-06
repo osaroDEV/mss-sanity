@@ -15,7 +15,6 @@ import {hero} from './objects/hero'
 import {seo} from './objects/seo'
 import {socialMedia} from './objects/socialMedia'
 import {contactInfo} from './objects/contactInfo'
-import {address} from './objects/address'
 import {practiceArea} from './objects/practiceArea'
 import {achievement} from './objects/achievement'
 import {qualification} from './objects/qualification'
@@ -38,7 +37,6 @@ export const schemaTypes = [
   seo,
   socialMedia,
   contactInfo,
-  address,
   practiceArea,
   achievement,
   qualification,

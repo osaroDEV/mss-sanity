@@ -38,12 +38,6 @@ export const contactPage = defineType({
               validation: (Rule) => Rule.required(),
             },
             {
-              name: 'address',
-              title: 'Address',
-              type: 'address',
-              validation: (Rule) => Rule.required(),
-            },
-            {
               name: 'phone',
               title: 'Phone Number',
               type: 'string',

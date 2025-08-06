@@ -18,14 +18,9 @@ export const contactInfo = defineType({
       validation: (Rule) => Rule.required().email(),
     }),
     defineField({
-      name: 'emergencyPhone',
-      title: 'Emergency Phone Number',
-      type: 'string',
-    }),
-    defineField({
       name: 'address',
       title: 'Main Office Address',
-      type: 'address',
+      type: 'string',
       validation: (Rule) => Rule.required(),
     }),
     defineField({

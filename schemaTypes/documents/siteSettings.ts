@@ -7,37 +7,7 @@ export const siteSettings = defineType({
   type: 'document',
   icon: Cog,
   fields: [
-    defineField({
-      name: 'title',
-      title: 'Site Title',
-      type: 'string',
-    }),
-    defineField({
-      name: 'description',
-      title: 'Site Description',
-      type: 'text',
-    }),
-    defineField({
-      name: 'logo',
-      title: 'Logo',
-      type: 'image',
-      options: {
-        hotspot: true,
-      },
-      fields: [
-        {
-          name: 'alt',
-          title: 'Alt Text',
-          type: 'string',
-        },
-      ],
-    }),
-    defineField({
-      name: 'favicon',
-      title: 'Favicon',
-      type: 'image',
-      description: 'Small icon that appears in browser tabs',
-    }),
+    
     defineField({
       name: 'contactInfo',
       title: 'Contact Information',
@@ -100,12 +70,6 @@ export const siteSettings = defineType({
           name: 'cookiePolicy',
           title: 'Cookie Policy URL',
           type: 'string',
-        },
-        {
-          name: 'regulatoryInfo',
-          title: 'Regulatory Information',
-          type: 'text',
-          description: 'SRA regulation information, etc.',
         },
       ],
     }),
