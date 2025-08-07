@@ -39,11 +39,6 @@ export default defineConfig({
         return `${url}/services/${document.slug.current}`
       }
       
-      if (document._type === 'teamMember' && document.slug?.current) {
-        return `${url}/team/${document.slug.current}`
-      }
-      
-      
       // Return null if no valid preview URL can be generated
       return null
     },

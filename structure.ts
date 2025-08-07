@@ -24,28 +24,12 @@ export const structure: StructureResolver = (S) =>
             .title('Pages')
             .items([
               S.listItem()
-                .title('Homepage')
-                .icon(Home)
-                .child(
-                  S.document()
-                    .schemaType('homepage')
-                    .documentId('homepage')
-                ),
-              S.listItem()
                 .title('About Page')
                 .icon(Info)
                 .child(
                   S.document()
                     .schemaType('aboutPage')
                     .documentId('aboutPage')
-                ),
-              S.listItem()
-                .title('Contact Page')
-                .icon(Phone)
-                .child(
-                  S.document()
-                    .schemaType('contactPage')
-                    .documentId('contactPage')
                 ),
             ])
         ),
@@ -59,14 +43,7 @@ export const structure: StructureResolver = (S) =>
             .title('Legal Services')
         ),
 
-      // Team Members
-      S.listItem()
-        .title('Team Members')
-        .icon(Users)
-        .child(
-          S.documentTypeList('teamMember')
-            .title('Team Members')
-        ),
+      
 
       // Testimonials
       S.listItem()
@@ -94,11 +71,8 @@ export const structure: StructureResolver = (S) =>
       ...S.documentTypeListItems().filter(
         (listItem) =>
           ![
-            'homepage',
             'aboutPage',
-            'contactPage',
             'service',
-            'teamMember',
             'testimonial',
             'siteSettings',
           ].includes(listItem.getId()!)

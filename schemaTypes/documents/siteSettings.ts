@@ -7,16 +7,15 @@ export const siteSettings = defineType({
   type: 'document',
   icon: Cog,
   fields: [
-    
     defineField({
       name: 'contactInfo',
       title: 'Contact Information',
       type: 'contactInfo',
     }),
     defineField({
-      name: 'socialMedia',
-      title: 'Social Media',
-      type: 'socialMedia',
+      name: 'serviceInfo',
+      title: 'Services Information',
+      type: 'serviceInfo',
     }),
     defineField({
       name: 'navigation',
