@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {Cog} from 'lucide-react'
+import { Cog } from 'lucide-react'
 
 export const siteSettings = defineType({
   name: 'siteSettings',
@@ -55,21 +55,114 @@ export const siteSettings = defineType({
       title: 'Legal Notices',
       type: 'object',
       fields: [
-        {
-          name: 'privacyPolicy',
-          title: 'Privacy Policy URL',
-          type: 'string',
-        },
-        {
-          name: 'termsOfService',
-          title: 'Terms of Service URL',
-          type: 'string',
-        },
-        {
-          name: 'cookiePolicy',
-          title: 'Cookie Policy URL',
-          type: 'string',
-        },
+        defineField({
+          name: 'privacySecurity',
+          title: 'Privacy Security',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Page Title',
+              type: 'string',
+              description: 'Title for the Privacy Policy page (e.g., "Privacy Policy")',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'image',
+              title: 'Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+              },
+              description: 'Optional image for the Privacy Policy page hero.',
+            }),
+            defineField({
+              name: 'content',
+              title: 'Page Content',
+              type: 'array',
+              of: [{ type: 'block' }],
+              description: 'Full content for the Privacy Policy page.',
+            }),
+            defineField({
+              name: 'externalUrl',
+              title: 'External URL (Optional)',
+              type: 'url',
+              description: 'Optional: URL to an external Privacy Policy document (e.g., PDF).',
+            }),
+          ],
+        }),
+        defineField({
+          name: 'termsConditions',
+          title: 'Terms & Conditions',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Page Title',
+              type: 'string',
+              description: 'Title for the Terms & Conditions page (e.g., "Terms of Service")',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'image',
+              title: 'Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+              },
+              description: 'Optional image for the Terms & Conditions page hero.',
+            }),
+            defineField({
+              name: 'content',
+              title: 'Page Content',
+              type: 'array',
+              of: [{ type: 'block' }],
+              description: 'Full content for the Terms & Conditions page.',
+            }),
+            defineField({
+              name: 'externalUrl',
+              title: 'External URL (Optional)',
+              type: 'url',
+              description: 'Optional: URL to an external Terms & Conditions document (e.g., PDF).',
+            }),
+          ],
+        }),
+        defineField({
+          name: 'complaintsProcedure',
+          title: 'Complaints Procedure',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              title: 'Page Title',
+              type: 'string',
+              description: 'Title for the Complaints Procedure page (e.g., "Complaints Procedure")',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'image',
+              title: 'Image',
+              type: 'image',
+              options: {
+                hotspot: true,
+              },
+              description: 'Optional image for the Complaints Procedure page hero.',
+            }),
+            defineField({
+              name: 'content',
+              title: 'Page Content',
+              type: 'array',
+              of: [{ type: 'block' }],
+              description: 'Full content for the Complaints Procedure page.',
+            }),
+            defineField({
+              name: 'externalUrl',
+              title: 'External URL (Optional)',
+              type: 'url',
+              description: 'Optional: URL to an external Complaints Procedure document (e.g., PDF).',
+            }),
+          ],
+        }),
       ],
     }),
     defineField({
